@@ -18,6 +18,7 @@ parts:
   rootfs:
     plugin: mmdebstrap
     mmdebstrap-packages: ["curl"]
+    mmdebstrap-components: [main, universe]
     organize:
       "*": (overlay)/
 
