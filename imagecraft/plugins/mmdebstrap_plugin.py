@@ -29,6 +29,7 @@ class MmdebstrapPluginProperties(PluginProperties, frozen=True):
     plugin: Literal["mmdebstrap"] = "mmdebstrap"
 
     mmdebstrap_suite: str | None = None
+    mmdebstrap_components: list[str] = ["main"]
     mmdebstrap_variant: Literal[
         "extract",
         "custom",
@@ -52,6 +53,10 @@ class MmdebstrapPlugin(Plugin):
     - mmdebstrap-suite
      (string)
      The suite to bootstrap (e.g. 'noble').
+
+     - mmdebstrap-components
+       (list of strings)
+       The components to bootstrap (e.g. 'universe'). Default is 'main'
 
     - mmdebstrap-variant
       (string)
@@ -94,6 +99,8 @@ class MmdebstrapPlugin(Plugin):
 
         if options.mmdebstrap_packages:
             cmd.append(f"--include={','.join(options.mmdebstrap_packages)}")
+
+        cmd.append(f"--comp={','.join(options.mmdebstrap_components)}")
 
         suite = options.mmdebstrap_suite or self._get_build_base_suite()
         cmd.append(f'{suite} "$CRAFT_PART_INSTALL" {self._get_default_mirror()}')
